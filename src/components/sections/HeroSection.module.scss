@@ -322,36 +322,6 @@
   color: $text-muted;
 }
 
-.scrollCue {
-  position: absolute;
-  left: 50%;
-  bottom: 1.5rem;
-  transform: translateX(-50%);
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  @include mono-label($text-muted);
-  font-size: 0.64rem;
-  opacity: 0.8;
-  transition: color 0.25s ease, opacity 0.25s ease;
-
-  &:hover {
-    color: $accent-secondary;
-    opacity: 1;
-  }
-
-  @include respond-below($bp-md) {
-    display: none;
-  }
-}
-
-.scrollLine {
-  width: 24px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, $accent-secondary);
-}
-
 @keyframes slowSpin {
   from {
     transform: rotate(0deg);

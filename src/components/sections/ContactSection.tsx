@@ -87,7 +87,7 @@ export default function ContactSection() {
 
         <footer className={styles.footer}>
           <span>{PROFILE.name} · {PROFILE.location}</span>
-          <span>COSMIC SIGNAL // BUILT WITH NEXT.JS, TYPESCRIPT &amp; SCSS</span>
+          <span>BUILT WITH NEXT.JS, TYPESCRIPT &amp; SCSS</span>
         </footer>
       </div>
     </section>

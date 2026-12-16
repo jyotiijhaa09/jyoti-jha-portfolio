@@ -140,15 +140,6 @@ export default function HeroSection() {
           </div>
         </div>
       </div>
-
-      <a
-        href="#coordinates"
-        className={styles.scrollCue}
-        aria-label="Scroll to My Coordinates"
-      >
-        <span className={styles.scrollLine} aria-hidden="true" />
-        <span>SIGNAL DOWNLINK</span>
-      </a>
     </section>
   );
 }

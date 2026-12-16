@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import '@/styles/globals.scss';
 
 export const metadata: Metadata = {
-  title: 'Jyoti Jha · COSMIC SIGNAL — Data Science, AI & Software Portfolio',
+  title: 'Jyoti Jha — Data Science, AI & Software Portfolio',
   description:
     'Personal portfolio of Jyoti Jha — B.E. CSE (Data Science) student, AI Intern at The Entrepreneurship Network, and aspiring Data Analyst building with Python, SQL, Power BI, React, and FastAPI.',
   keywords: [

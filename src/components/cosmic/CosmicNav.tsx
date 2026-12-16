@@ -55,7 +55,6 @@ export default function CosmicNav() {
           <a href="#hero" className={styles.brand} aria-label="Jyoti Jha Home">
             <span className={styles.brandOrb} aria-hidden="true" />
             <span className={styles.brandText}>{PROFILE.name}</span>
-            <span className={styles.brandCode}>COSMIC SIGNAL</span>
           </a>
 
           <nav className={styles.desktopNav} aria-label="Primary navigation">

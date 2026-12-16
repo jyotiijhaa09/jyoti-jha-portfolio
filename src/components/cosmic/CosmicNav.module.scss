@@ -53,17 +53,6 @@
   color: $text-primary;
 }
 
-.brandCode {
-  @include mono-label($text-muted);
-  font-size: 0.65rem;
-  padding-left: 0.65rem;
-  border-left: 1px solid $border-subtle;
-
-  @include respond-below($bp-sm) {
-    display: none;
-  }
-}
-
 .desktopNav {
   display: flex;
   align-items: center;
