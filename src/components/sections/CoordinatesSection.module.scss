@@ -1,0 +1,119 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.section {
+  position: relative;
+}
+
+.container {
+  @include container;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+
+  @include respond-below($bp-lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include respond-below($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  @include glass-panel(0.58, $border-subtle);
+  @include cosmic-border-hover;
+  border-radius: $radius-md;
+  padding: 1.55rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, $accent-primary, transparent);
+    opacity: 0.7;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.accent-gold {
+  &::before {
+    background: linear-gradient(90deg, $gold-highlight, transparent);
+  }
+
+  .telemetryDot {
+    background: $gold-highlight;
+    box-shadow: 0 0 10px rgba(229, 163, 77, 0.8);
+  }
+}
+
+.accent-silver {
+  &::before {
+    background: linear-gradient(90deg, $silver, transparent);
+  }
+
+  .telemetryDot {
+    background: $silver;
+    box-shadow: 0 0 10px rgba(197, 202, 213, 0.7);
+  }
+}
+
+.panelTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.15rem;
+}
+
+.indexCode {
+  @include mono-label($text-muted);
+  font-size: 0.68rem;
+}
+
+.telemetryDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: $accent-secondary;
+  box-shadow: 0 0 10px rgba(139, 53, 255, 0.85);
+}
+
+.valueRow {
+  margin-bottom: 0.65rem;
+}
+
+.value {
+  font-family: $font-display;
+  font-size: clamp(2.15rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: $text-primary;
+}
+
+.label {
+  font-family: $font-display;
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: $silver;
+  margin-bottom: 0.4rem;
+}
+
+.detail {
+  font-size: 0.86rem;
+  color: $text-muted;
+  margin-top: auto;
+}

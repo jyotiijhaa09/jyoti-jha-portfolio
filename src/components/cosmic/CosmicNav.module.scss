@@ -1,0 +1,229 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-nav;
+  padding: 1rem 0;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    padding 0.35s ease;
+  border-bottom: 1px solid transparent;
+
+  &.scrolled {
+    padding: 0.72rem 0;
+    background: rgba(5, 5, 8, 0.76);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom-color: $border-subtle;
+  }
+}
+
+.inner {
+  @include container;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.72rem;
+}
+
+.brandOrb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, $text-primary, $accent-primary 70%);
+  box-shadow: 0 0 14px rgba(139, 53, 255, 0.85);
+}
+
+.brandText {
+  font-family: $font-display;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: $text-primary;
+}
+
+.brandCode {
+  @include mono-label($text-muted);
+  font-size: 0.65rem;
+  padding-left: 0.65rem;
+  border-left: 1px solid $border-subtle;
+
+  @include respond-below($bp-sm) {
+    display: none;
+  }
+}
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+
+  @include respond-below($bp-md) {
+    display: none;
+  }
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: $radius-pill;
+  font-size: 0.84rem;
+  color: $text-muted;
+  border: 1px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+
+  &:hover {
+    color: $text-primary;
+    background: rgba(201, 165, 255, 0.06);
+  }
+
+  &.active {
+    color: $text-primary;
+    border-color: rgba(139, 53, 255, 0.42);
+    background: rgba(139, 53, 255, 0.14);
+  }
+}
+
+.navNum {
+  font-family: $font-mono;
+  font-size: 0.68rem;
+  color: $accent-secondary;
+  opacity: 0.8;
+}
+
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: $radius-sm;
+  border: 1px solid $border-subtle;
+  background: rgba(22, 13, 39, 0.6);
+  color: $text-primary;
+
+  @include respond-below($bp-md) {
+    display: inline-flex;
+  }
+}
+
+.mobileDrawer {
+  position: fixed;
+  inset: 0;
+  z-index: $z-nav - 1;
+  background: rgba(5, 5, 8, 0.94);
+  backdrop-filter: blur(22px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+
+  &.drawerOpen {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  @include respond-above($bp-md) {
+    display: none;
+  }
+}
+
+.mobileNavList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: min(320px, 85vw);
+}
+
+.mobileNavLink {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.95rem 1.25rem;
+  border-radius: $radius-md;
+  border: 1px solid $border-subtle;
+  background: rgba(22, 13, 39, 0.45);
+  font-family: $font-display;
+  font-size: 1.15rem;
+  color: $silver;
+
+  &.active {
+    border-color: $border-glow;
+    color: $text-primary;
+    background: rgba(139, 53, 255, 0.16);
+  }
+}
+
+.orbitalRail {
+  position: fixed;
+  right: 1.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: $z-nav - 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.9rem;
+
+  @include respond-below($bp-lg) {
+    display: none;
+  }
+}
+
+.railDot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.15rem 0;
+
+  &:hover .railLabel,
+  &.railActive .railLabel {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  &.railActive .railNode {
+    width: 11px;
+    height: 11px;
+    background: $accent-secondary;
+    box-shadow: 0 0 12px rgba(139, 53, 255, 0.9);
+    border-color: $text-primary;
+  }
+}
+
+.railLabel {
+  font-family: $font-mono;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $silver;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.railNode {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(197, 202, 213, 0.32);
+  border: 1px solid rgba(201, 165, 255, 0.45);
+  transition: all 0.25s ease;
+}

@@ -1,0 +1,181 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.section {
+  position: relative;
+}
+
+.container {
+  @include container;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.25rem);
+  align-items: start;
+
+  @include respond-below($bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.storyColumn {
+  @include glass-panel(0.55, $border-subtle);
+  border-radius: $radius-lg;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.portraitPanel {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid $border-subtle;
+
+  @include respond-below($bp-sm) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.portraitWrap {
+  width: 96px;
+  height: 112px;
+  flex-shrink: 0;
+  border-radius: $radius-md;
+  overflow: hidden;
+  border: 1px solid rgba(201, 165, 255, 0.32);
+  box-shadow: 0 10px 26px -10px rgba(139, 53, 255, 0.45);
+}
+
+.aboutPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.portraitCaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  p {
+    font-size: 0.92rem;
+    color: $silver;
+  }
+}
+
+.captionCode {
+  @include mono-label($accent-secondary);
+  font-size: 0.7rem;
+}
+
+.storyText {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  color: $silver;
+  font-size: 0.98rem;
+  line-height: 1.72;
+}
+
+.directionColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.goalsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+
+  @include respond-below($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.goalCard {
+  @include glass-panel(0.56, $border-subtle);
+  @include cosmic-border-hover;
+  border-radius: $radius-md;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.goalIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(139, 53, 255, 0.16);
+  border: 1px solid rgba(201, 165, 255, 0.28);
+  color: $accent-secondary;
+  margin-bottom: 0.3rem;
+}
+
+.goalTag {
+  @include mono-label($gold-highlight);
+  font-size: 0.65rem;
+}
+
+.goalTitle {
+  font-family: $font-display;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: $text-primary;
+}
+
+.goalDesc {
+  font-size: 0.9rem;
+  color: $text-muted;
+  line-height: 1.6;
+}
+
+.drivesCard {
+  @include glass-panel(0.62, rgba(229, 163, 77, 0.24));
+  border-radius: $radius-lg;
+  padding: clamp(1.35rem, 2.8vw, 1.85rem);
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(229, 163, 77, 0.14), transparent 70%);
+    pointer-events: none;
+  }
+}
+
+.drivesHeader {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  @include mono-label($gold-highlight);
+  font-size: 0.7rem;
+  margin-bottom: 0.85rem;
+}
+
+.drivesText {
+  color: $text-primary;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  opacity: 0.92;
+}

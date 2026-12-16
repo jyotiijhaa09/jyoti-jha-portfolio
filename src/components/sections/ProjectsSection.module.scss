@@ -1,0 +1,293 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.section {
+  position: relative;
+}
+
+.container {
+  @include container;
+}
+
+.horizonBanner {
+  position: relative;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  border: 1px solid rgba(229, 163, 77, 0.28);
+  padding: clamp(2rem, 4.5vw, 3.35rem);
+  margin-bottom: 2rem;
+  min-height: 250px;
+  display: flex;
+  align-items: flex-end;
+  box-shadow: 0 24px 60px -28px rgba(229, 163, 77, 0.22);
+}
+
+.horizonImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 48%;
+  opacity: 0.45;
+  filter: contrast(1.08) saturate(1.06);
+  pointer-events: none;
+}
+
+.horizonOverlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 5, 8, 0.94) 0%, rgba(5, 5, 8, 0.76) 55%, rgba(22, 13, 39, 0.45) 100%),
+    linear-gradient(180deg, rgba(5, 5, 8, 0.2) 0%, rgba(5, 5, 8, 0.88) 100%);
+  pointer-events: none;
+}
+
+.horizonContent {
+  position: relative;
+  z-index: 2;
+  max-width: 44rem;
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 2rem;
+}
+
+.filterBtn {
+  padding: 0.55rem 1.05rem;
+  border-radius: $radius-pill;
+  font-family: $font-mono;
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  color: $text-muted;
+  border: 1px solid $border-subtle;
+  background: rgba(16, 11, 29, 0.48);
+  transition: all 0.25s ease;
+
+  &:hover {
+    color: $text-primary;
+    border-color: rgba(201, 165, 255, 0.36);
+  }
+
+  &.filterActive {
+    background: rgba(139, 53, 255, 0.22);
+    border-color: $accent-primary;
+    color: $text-primary;
+    box-shadow: 0 0 20px -6px rgba(139, 53, 255, 0.7);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+
+  @include respond-below($bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  @include glass-panel(0.58, $border-subtle);
+  border-radius: $radius-lg;
+  padding: clamp(1.35rem, 3vw, 1.85rem);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease,
+    box-shadow 0.32s ease;
+
+  &:hover {
+    border-color: rgba(201, 165, 255, 0.48);
+    box-shadow:
+      0 24px 50px -24px rgba(139, 53, 255, 0.52),
+      0 0 0 1px rgba(197, 202, 213, 0.18);
+
+    .problemReveal {
+      opacity: 1;
+      border-color: rgba(201, 165, 255, 0.24);
+    }
+
+    .expandHint {
+      color: $accent-secondary;
+      transform: scale(1.08);
+    }
+  }
+}
+
+.featured {
+  grid-column: span 2;
+  background: linear-gradient(
+    135deg,
+    rgba(22, 13, 39, 0.78) 0%,
+    rgba(10, 8, 18, 0.8) 100%
+  );
+
+  @include respond-below($bp-md) {
+    grid-column: span 1;
+  }
+}
+
+.tone-gold:hover {
+  border-color: rgba(229, 163, 77, 0.45);
+  box-shadow:
+    0 24px 50px -24px rgba(229, 163, 77, 0.26),
+    0 0 0 1px rgba(229, 163, 77, 0.16);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.yearTag {
+  @include mono-label($accent-secondary);
+  font-size: 0.7rem;
+}
+
+.contextTag {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  color: $text-muted;
+}
+
+.expandHint {
+  color: $text-muted;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.badgeWrap {
+  margin-top: 0.75rem;
+}
+
+.awardBadge {
+  display: inline-block;
+  padding: 0.24rem 0.68rem;
+  border-radius: $radius-pill;
+  background: rgba(229, 163, 77, 0.12);
+  border: 1px solid rgba(229, 163, 77, 0.32);
+  @include mono-label($gold-highlight);
+  font-size: 0.64rem;
+}
+
+.cardTitle {
+  margin-top: 0.85rem;
+  font-family: $font-display;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 600;
+  color: $text-primary;
+  line-height: 1.2;
+}
+
+.cardDesc {
+  margin-top: 0.7rem;
+  color: $silver;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.problemReveal {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: $radius-md;
+  background: rgba(5, 5, 8, 0.5);
+  border: 1px solid rgba(201, 165, 255, 0.12);
+  opacity: 0.88;
+  transition: opacity 0.25s ease, border-color 0.25s ease;
+
+  p {
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    color: $text-muted;
+    line-height: 1.55;
+  }
+}
+
+.problemLabel {
+  @include mono-label($accent-secondary);
+  font-size: 0.62rem;
+}
+
+.techList {
+  margin-top: 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.techPill {
+  padding: 0.28rem 0.68rem;
+  border-radius: $radius-pill;
+  background: rgba(139, 53, 255, 0.11);
+  border: 1px solid rgba(201, 165, 255, 0.18);
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  color: $silver;
+}
+
+.cardActions {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.demoLink,
+.codeLink,
+.detailsBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: $radius-pill;
+  font-family: $font-mono;
+  font-size: 0.74rem;
+  transition: all 0.25s ease;
+}
+
+.demoLink {
+  background: rgba(139, 53, 255, 0.24);
+  border: 1px solid rgba(139, 53, 255, 0.55);
+  color: $text-primary;
+
+  &:hover {
+    background: $accent-primary;
+  }
+}
+
+.codeLink {
+  background: rgba(22, 13, 39, 0.7);
+  border: 1px solid rgba(197, 202, 213, 0.24);
+  color: $silver;
+
+  &:hover {
+    border-color: $gold-highlight;
+    color: $gold-highlight;
+  }
+}
+
+.detailsBtn {
+  margin-left: auto;
+  color: $accent-secondary;
+
+  &:hover {
+    color: $text-primary;
+  }
+}

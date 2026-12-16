@@ -1,0 +1,49 @@
+// COSMIC SIGNAL — Design System Tokens
+// Colour Palette
+$bg-primary: #050508;
+$bg-secondary: #160d27;
+$bg-elevated: #0c0916;
+$bg-surface: rgba(22, 13, 39, 0.56);
+$bg-surface-strong: rgba(14, 10, 26, 0.84);
+
+$accent-primary: #8b35ff;
+$accent-secondary: #c9a5ff;
+$silver: #c5cad5;
+$text-primary: #f5f3fa;
+$text-muted: #9995a6;
+$gold-highlight: #e5a34d;
+
+// Borders & Dividers
+$border-subtle: rgba(201, 165, 255, 0.14);
+$border-glow: rgba(139, 53, 255, 0.45);
+$border-gold: rgba(229, 163, 77, 0.36);
+
+// Typography Stacks
+$font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+// Layout & Spacing
+$container-max: 1220px;
+$container-pad-desktop: clamp(1.5rem, 4vw, 3rem);
+$container-pad-mobile: 1.15rem;
+$section-pad-y: clamp(4.5rem, 8vw, 7.5rem);
+
+// Radii
+$radius-sm: 8px;
+$radius-md: 14px;
+$radius-lg: 22px;
+$radius-pill: 999px;
+
+// Breakpoints
+$bp-sm: 640px;
+$bp-md: 900px;
+$bp-lg: 1180px;
+
+// Z-index Layers
+$z-canvas: 0;
+$z-ambient: 1;
+$z-content: 10;
+$z-nav: 40;
+$z-cursor: 60;
+$z-modal: 80;

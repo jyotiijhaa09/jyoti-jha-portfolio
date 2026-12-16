@@ -1,0 +1,181 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.section {
+  position: relative;
+}
+
+.container {
+  @include container;
+}
+
+.constellationBoard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.mapPanel {
+  @include glass-panel(0.55, $border-subtle);
+  border-radius: $radius-lg;
+  padding: 1.25rem 1.5rem;
+  overflow: hidden;
+}
+
+.mapHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.mapTag {
+  @include mono-label($text-muted);
+  font-size: 0.68rem;
+}
+
+.mapActiveTitle {
+  @include mono-label($gold-highlight);
+  font-size: 0.74rem;
+}
+
+.constellationSvg {
+  width: 100%;
+  height: auto;
+  max-height: 270px;
+  display: block;
+}
+
+.edgeLine {
+  stroke: rgba(201, 165, 255, 0.22);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+
+.coreLine {
+  stroke: rgba(139, 53, 255, 0.32);
+  stroke-width: 1.1;
+}
+
+.coreHalo {
+  fill: rgba(139, 53, 255, 0.14);
+  stroke: rgba(201, 165, 255, 0.28);
+  stroke-width: 1;
+}
+
+.coreStar {
+  fill: $text-primary;
+}
+
+.coreLabel {
+  fill: $silver;
+  font-family: $font-mono;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+.starHub {
+  cursor: pointer;
+  outline: none;
+
+  &:focus-visible circle:nth-child(2) {
+    stroke: $gold-highlight;
+    stroke-width: 3;
+  }
+}
+
+.hubLabel {
+  fill: $silver;
+  font-family: $font-mono;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+}
+
+.hubActive .hubLabel {
+  fill: $text-primary;
+  font-weight: 600;
+}
+
+.clustersGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+
+  @include respond-below($bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.clusterCard {
+  @include glass-panel(0.54, $border-subtle);
+  @include cosmic-border-hover;
+  border-radius: $radius-lg;
+  padding: 1.45rem;
+  cursor: pointer;
+
+  &.clusterActive {
+    border-color: rgba(139, 53, 255, 0.52);
+    background: linear-gradient(
+      145deg,
+      rgba(22, 13, 39, 0.76) 0%,
+      rgba(11, 8, 20, 0.72) 100%
+    );
+    box-shadow: 0 18px 40px -24px rgba(139, 53, 255, 0.6);
+  }
+}
+
+.clusterTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+}
+
+.clusterCode {
+  @include mono-label($accent-secondary);
+  font-size: 0.68rem;
+}
+
+.clusterDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.clusterTitle {
+  font-family: $font-display;
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: $text-primary;
+}
+
+.clusterSub {
+  margin-top: 0.3rem;
+  font-size: 0.86rem;
+  color: $text-muted;
+}
+
+.nodeList {
+  margin-top: 1.05rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.nodeChip {
+  padding: 0.38rem 0.82rem;
+  border-radius: $radius-pill;
+  background: rgba(5, 5, 8, 0.55);
+  border: 1px solid rgba(201, 165, 255, 0.2);
+  font-family: $font-mono;
+  font-size: 0.76rem;
+  color: $text-primary;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+
+  .clusterActive & {
+    border-color: rgba(201, 165, 255, 0.34);
+    background: rgba(139, 53, 255, 0.14);
+  }
+}
